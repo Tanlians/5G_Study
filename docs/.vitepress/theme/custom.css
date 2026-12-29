@@ -1,0 +1,433 @@
+/* =========================================================
+   5G Study — VitePress 自定义主题
+   深蓝 → 青色的科技风配色，适配亮色 / 暗色模式
+   ========================================================= */
+
+:root {
+  --vp-c-brand-1: #0369a1;
+  --vp-c-brand-2: #0284c7;
+  --vp-c-brand-3: #0ea5e9;
+  --vp-c-brand-soft: rgba(14, 165, 233, 0.12);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #0284c7 8%, #4f46e5 55%, #0891b2 96%);
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    rgba(56, 189, 248, 0.38) 30%,
+    rgba(99, 102, 241, 0.34) 70%
+  );
+  --vp-home-hero-image-filter: blur(56px);
+
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', Roboto, sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #38bdf8;
+  --vp-c-brand-2: #7dd3fc;
+  --vp-c-brand-3: #0ea5e9;
+  --vp-c-brand-soft: rgba(56, 189, 248, 0.16);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #38bdf8 8%, #a5b4fc 55%, #22d3ee 96%);
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    rgba(56, 189, 248, 0.3) 30%,
+    rgba(129, 140, 248, 0.26) 70%
+  );
+}
+
+/* ---------- 首页 Hero ---------- */
+
+.VPHero .name {
+  letter-spacing: -0.025em;
+}
+
+.VPHero .text {
+  letter-spacing: -0.015em;
+}
+
+.VPHero .tagline {
+  max-width: 600px;
+  line-height: 1.75;
+}
+
+.VPHero .image-container .image-src {
+  filter: drop-shadow(0 24px 46px rgba(2, 132, 199, 0.32));
+}
+
+.VPHero .actions .VPButton.brand {
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.28);
+}
+
+.VPHero .actions .VPButton.brand:hover {
+  box-shadow: 0 12px 34px rgba(14, 165, 233, 0.38);
+}
+
+/* ---------- 首页特性卡片 ---------- */
+
+.VPFeatures .box {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--vp-c-bg-soft) 0%, var(--vp-c-bg) 100%);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.VPFeatures .item:hover .box {
+  transform: translateY(-4px);
+  border-color: var(--vp-c-brand-3);
+  box-shadow: 0 16px 40px rgba(2, 132, 199, 0.14);
+}
+
+.VPFeatures .box .title {
+  font-weight: 700;
+}
+
+/* ---------- 首页内容区块 ---------- */
+
+.vp-doc .home-section {
+  margin: 44px 0 4px;
+}
+
+.vp-doc .home-section:first-child {
+  margin-top: 24px;
+}
+
+.vp-doc .home-section h2 {
+  margin: 0 0 8px;
+  padding-top: 0;
+  border-top: none;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc .section-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .section-lead {
+  max-width: 780px;
+  margin: 0 0 20px;
+  color: var(--vp-c-text-2);
+  line-height: 1.75;
+}
+
+/* 学习路线卡片 */
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--vp-c-bg-soft) 0%, var(--vp-c-bg) 100%);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.path-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vp-c-brand-3);
+  box-shadow: 0 14px 34px rgba(2, 132, 199, 0.13);
+}
+
+.path-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.path-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.path-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.path-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+/* 规范资源卡片 */
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.spec-card:hover {
+  border-color: var(--vp-c-brand-3);
+  background: var(--vp-c-brand-soft);
+}
+
+.spec-card strong {
+  font-size: 14px;
+  color: var(--vp-c-brand-1);
+}
+
+.spec-card span {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- 文档正文增强 ---------- */
+
+@media (min-width: 1280px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 780px !important;
+  }
+}
+
+/* 首页自动生成的课程概览状态标签 */
+
+.curriculum-table .status-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.curriculum-table .status-pill.complete {
+  color: #0e7490;
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.curriculum-table .status-pill.outline {
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-default-soft);
+}
+
+.dark .curriculum-table .status-pill.complete {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  overflow: visible;
+  border: 1px solid var(--vp-c-divider);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+}
+
+.vp-doc tr {
+  border-top: none;
+  background-color: transparent;
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 10px 14px;
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: none;
+}
+
+.vp-doc tr:hover td {
+  background-color: var(--vp-c-bg-soft);
+}
+
+@media (max-width: 640px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Mermaid 图表容器 */
+
+.vp-doc .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+  padding: 18px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mermaid 图表配色与站点主题统一 */
+
+.vp-doc .mermaid .cluster rect {
+  fill: var(--vp-c-brand-soft) !important;
+  stroke: var(--vp-c-brand-3) !important;
+}
+
+.vp-doc .mermaid .node rect,
+.vp-doc .mermaid .node polygon,
+.vp-doc .mermaid .node circle,
+.vp-doc .mermaid .node ellipse,
+.vp-doc .mermaid rect.actor {
+  fill: var(--vp-c-bg) !important;
+  stroke: var(--vp-c-brand-2) !important;
+}
+
+.vp-doc .mermaid .nodeLabel {
+  color: var(--vp-c-text-1) !important;
+  line-height: 1.5 !important;
+}
+
+.vp-doc .mermaid text.actor,
+.vp-doc .mermaid .messageText,
+.vp-doc .mermaid .loopText,
+.vp-doc .mermaid .labelText,
+.vp-doc .mermaid .noteText {
+  fill: var(--vp-c-text-1) !important;
+}
+
+.vp-doc .mermaid rect.note {
+  fill: var(--vp-c-brand-soft) !important;
+  stroke: var(--vp-c-brand-3) !important;
+}
+
+.vp-doc .mermaid .labelBox {
+  fill: var(--vp-c-brand-soft) !important;
+  stroke: var(--vp-c-brand-3) !important;
+}
+
+.vp-doc .mermaid .edgeLabel {
+  background-color: var(--vp-c-bg) !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.vp-doc .mermaid .actor-line {
+  stroke: var(--vp-c-brand-3) !important;
+  opacity: 0.55;
+}
+
+.vp-doc .mermaid .flowchart-link {
+  stroke: var(--vp-c-text-3) !important;
+}
+
+/* 折叠答案 / 自测题 */
+
+.vp-doc details {
+  margin: 12px 0;
+  padding: 0 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc details[open] {
+  padding-bottom: 12px;
+}
+
+.vp-doc details[open] summary {
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--vp-c-divider);
+}
+
+.vp-doc details p {
+  margin: 8px 0;
+}
+
+/* 提示块配合主题色 */
+
+.vp-doc .custom-block.info {
+  border-color: var(--vp-c-brand-3);
+  background-color: var(--vp-c-brand-soft);
+}
+
+@media (max-width: 960px) {
+  .VPHero .image-container {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* 移动端：图表保持可读尺寸，允许在容器内横向滚动 */
+@media (max-width: 768px) {
+  .vp-doc .mermaid {
+    justify-content: flex-start;
+  }
+
+  .vp-doc .mermaid svg {
+    max-width: none !important;
+    min-width: 760px !important;
+    height: auto !important;
+  }
+}

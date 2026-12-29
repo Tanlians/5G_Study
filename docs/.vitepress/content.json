@@ -1,0 +1,206 @@
+{
+  "lessons": [
+    {
+      "part": "第一部分 · 基础入门",
+      "stage": "基础入门",
+      "pathTitle": "建立全景",
+      "pathDescription": "理解 4G EPC 到 5GC 的演进、网元职责分工，以及 N1/N2/N3/N4 等接口与协议地图。",
+      "items": [
+        {
+          "slug": "01-5gc-overview",
+          "num": "01",
+          "title": "5GC 全景与演进",
+          "status": "complete",
+          "summary": "5GS 组成、EPC 对比、核心设计理念"
+        },
+        {
+          "slug": "02-nf-interfaces",
+          "num": "02",
+          "title": "网元与接口总览",
+          "status": "complete",
+          "summary": "网元职责、参考点、SBI 与关键标识"
+        },
+        {
+          "slug": "03-sba-protocol-stack",
+          "num": "03",
+          "title": "SBA 与 5G 协议栈",
+          "status": "outline",
+          "summary": "服务化架构、HTTP/2、协议栈全景"
+        }
+      ]
+    },
+    {
+      "part": "第二部分 · 关键流程",
+      "stage": "关键流程",
+      "pathTitle": "吃透流程",
+      "pathDescription": "围绕注册、PDU 会话建立、服务请求、切换与释放，把控制面信令串成完整的端到端流程。",
+      "items": [
+        {
+          "slug": "04-registration",
+          "num": "04",
+          "title": "注册流程",
+          "status": "complete",
+          "summary": "初始注册、鉴权、NAS 安全、GUTI 分配"
+        },
+        {
+          "slug": "05-pdu-session",
+          "num": "05",
+          "title": "PDU 会话建立",
+          "status": "complete",
+          "summary": "N1/N2/N4 协作、TEID 分配、QoS 流"
+        },
+        {
+          "slug": "06-service-request-paging",
+          "num": "06",
+          "title": "服务请求与寻呼",
+          "status": "outline",
+          "summary": "CM-IDLE 状态、寻呼、用户面激活"
+        },
+        {
+          "slug": "07-handover",
+          "num": "07",
+          "title": "切换流程",
+          "status": "outline",
+          "summary": "Xn/N2 切换、路径切换、AMF 变更"
+        },
+        {
+          "slug": "08-deregistration-release",
+          "num": "08",
+          "title": "去注册与连接释放",
+          "status": "outline",
+          "summary": "去注册、AN Release、会话释放"
+        }
+      ]
+    },
+    {
+      "part": "第三部分 · 协议详解",
+      "stage": "协议详解",
+      "pathTitle": "深入协议",
+      "pathDescription": "深入 NAS、NGAP、PFCP、GTP 与 HTTP/2 SBI，掌握消息编码、IE 字段与隧道转发机制。",
+      "items": [
+        {
+          "slug": "09-nas",
+          "num": "09",
+          "title": "NAS 协议详解",
+          "status": "outline",
+          "summary": "5GMM/5GSM 消息、IE、安全封装"
+        },
+        {
+          "slug": "10-ngap",
+          "num": "10",
+          "title": "NGAP 协议详解",
+          "status": "outline",
+          "summary": "N2 流程、UE 上下文、资源管理"
+        },
+        {
+          "slug": "11-pfcp",
+          "num": "11",
+          "title": "PFCP 与 N4 会话",
+          "status": "complete",
+          "summary": "PFCP 头、PDR/FAR/QER/URR、会话管理"
+        },
+        {
+          "slug": "12-gtp",
+          "num": "12",
+          "title": "GTP-C / GTP-U 与隧道转发",
+          "status": "outline",
+          "summary": "GTP-U、TEID、扩展头、GTPv2-C"
+        },
+        {
+          "slug": "13-sbi-http2",
+          "num": "13",
+          "title": "HTTP/2 服务化接口",
+          "status": "outline",
+          "summary": "SBI、RESTful 服务、NRF 发现"
+        },
+        {
+          "slug": "14-interworking",
+          "num": "14",
+          "title": "4G/5G 互操作",
+          "status": "outline",
+          "summary": "N26、EPS Fallback、双注册"
+        }
+      ]
+    },
+    {
+      "part": "第四部分 · 开发实战",
+      "stage": "开发实战",
+      "pathTitle": "工程实战",
+      "pathDescription": "聚焦网元工程架构、AMF/SMF 开发、UPF 数据面与 DPDK、负载均衡高可用及性能排障。",
+      "items": [
+        {
+          "slug": "15-ne-architecture",
+          "num": "15",
+          "title": "网元工程架构",
+          "status": "outline",
+          "summary": "控制面/数据面/平台层、模块划分"
+        },
+        {
+          "slug": "16-amf-dev",
+          "num": "16",
+          "title": "AMF 开发要点",
+          "status": "outline",
+          "summary": "UE 上下文、状态机、NAS/NGAP 分发"
+        },
+        {
+          "slug": "17-smf-dev",
+          "num": "17",
+          "title": "SMF 开发要点",
+          "status": "outline",
+          "summary": "SM 上下文、选 UPF、策略与计费"
+        },
+        {
+          "slug": "18-upf-dpdk",
+          "num": "18",
+          "title": "UPF/NGGW 数据面与 DPDK",
+          "status": "outline",
+          "summary": "收发包、流表、GTP-U 封装、转发"
+        },
+        {
+          "slug": "19-load-balance-ha",
+          "num": "19",
+          "title": "负载均衡与高可用",
+          "status": "outline",
+          "summary": "信令负载均衡、主备、心跳与倒换"
+        },
+        {
+          "slug": "20-performance-troubleshooting",
+          "num": "20",
+          "title": "性能压测与排障",
+          "status": "outline",
+          "summary": "压测方法、抓包、日志、性能定位"
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "slug": "signaling-pcap",
+      "num": "01",
+      "title": "注册与 PDU 会话抓包分析",
+      "status": "complete",
+      "summary": "Wireshark 逐包分析注册与 PDU 会话建立"
+    },
+    {
+      "slug": "3gpp-spec-reading",
+      "num": "02",
+      "title": "3GPP 规范阅读指南",
+      "status": "complete",
+      "summary": "规范地图、阅读顺序、IE 表读法与常见误区"
+    },
+    {
+      "slug": "gtpc-gtpu-proxy",
+      "num": "03",
+      "title": "GTP-C / GTP-U 代理排障手册",
+      "status": "outline",
+      "summary": "TEID 改写、Echo 心跳、会话映射与常见故障"
+    },
+    {
+      "slug": "upf-dpdk-tuning",
+      "num": "04",
+      "title": "UPF DPDK 性能调优指南",
+      "status": "outline",
+      "summary": "基线、瓶颈定位、DPDK 参数与数据面优化"
+    }
+  ]
+}

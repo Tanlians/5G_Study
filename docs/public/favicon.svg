@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="5G Study">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1e3f"/>
+      <stop offset="0.55" stop-color="#0c4a6e"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M36 17 A 15 15 0 0 1 59 17" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M40 20 A 10 10 0 0 1 55 20" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="47.5" cy="25" r="2.6" fill="#e0f2fe"/>
+  <text x="7" y="50" fill="#f8fafc" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-1">5G</text>
+</svg>
