@@ -103,7 +103,7 @@ npm run new -- guide \
 
 仓库已配置 GitHub Actions：推送到 `main` 分支后自动执行 `npm ci`、`npm run build`，并将 `docs/.vitepress/dist` 部署到 GitHub Pages。
 
-首次部署需要在仓库的 **Settings → Pages → Build and deployment** 中将 Source 设为 **GitHub Actions**（工作流中的 `actions/configure-pages` 也会尝试自动启用）。
+首次部署前，需要先在仓库的 **Settings → Pages → Build and deployment** 中将 Source 设为 **GitHub Actions**。工作流中的 `actions/configure-pages` 使用内置 `GITHUB_TOKEN`，不会自动开启 Pages。
 
 ## 技术栈
 
