@@ -47,7 +47,7 @@
 }
 
 .VPHero .tagline {
-  max-width: 600px;
+  max-width: 620px;
   line-height: 1.75;
 }
 
@@ -119,21 +119,63 @@
   line-height: 1.75;
 }
 
-/* 学习路线卡片 */
+/* ---------- 自动文档索引 ---------- */
 
-.path-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.path-card {
+.doc-index {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 20px;
+  gap: 26px;
+  margin: 8px 0 12px;
+}
+
+.vp-doc .doc-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .doc-group-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vp-doc .doc-group-title a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.doc-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 16px;
+  border-radius: 14px;
   background: linear-gradient(180deg, var(--vp-c-bg-soft) 0%, var(--vp-c-bg) 100%);
   color: inherit;
   text-decoration: none;
@@ -143,85 +185,38 @@
     box-shadow 0.25s ease;
 }
 
-.path-card:hover {
-  transform: translateY(-4px);
+.doc-card:hover {
+  transform: translateY(-2px);
   border-color: var(--vp-c-brand-3);
-  box-shadow: 0 14px 34px rgba(2, 132, 199, 0.13);
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.13);
 }
 
-.path-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 14px;
-  border-radius: 10px;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-size: 13px;
+.doc-card strong {
+  font-size: 15px;
   font-weight: 700;
-}
-
-.path-card h3 {
-  margin: 0 0 6px;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--vp-c-text-1);
 }
 
-.path-card p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
+.doc-card span {
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--vp-c-text-2);
 }
 
-.path-meta {
+.doc-card em {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 8px;
   font-size: 12px;
+  font-style: normal;
   font-weight: 600;
   color: var(--vp-c-brand-1);
 }
 
-/* 规范资源卡片 */
-
-.spec-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-}
-
-.spec-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid var(--vp-c-divider);
+.doc-empty {
+  padding: 20px;
+  border: 1px dashed var(--vp-c-divider);
   border-radius: 12px;
-  background: var(--vp-c-bg-soft);
-  color: inherit;
-  text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.spec-card:hover {
-  border-color: var(--vp-c-brand-3);
-  background: var(--vp-c-brand-soft);
-}
-
-.spec-card strong {
-  font-size: 14px;
-  color: var(--vp-c-brand-1);
-}
-
-.spec-card span {
-  font-size: 13px;
-  line-height: 1.55;
   color: var(--vp-c-text-2);
 }
 
@@ -231,33 +226,6 @@
   .VPDoc.has-aside .content-container {
     max-width: 780px !important;
   }
-}
-
-/* 首页自动生成的课程概览状态标签 */
-
-.curriculum-table .status-pill {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.6;
-  white-space: nowrap;
-}
-
-.curriculum-table .status-pill.complete {
-  color: #0e7490;
-  background: rgba(14, 165, 233, 0.14);
-}
-
-.curriculum-table .status-pill.outline {
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-default-soft);
-}
-
-.dark .curriculum-table .status-pill.complete {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.16);
 }
 
 .vp-doc table {

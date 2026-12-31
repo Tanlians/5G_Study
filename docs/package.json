@@ -3,12 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "5G Study - 5G 核心网开发笔记",
+  "description": "5G Study - 5G 基础协议学习笔记",
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview",
-    "new": "node scripts/new-note.mjs"
+    "preview": "vitepress preview"
   },
   "devDependencies": {
     "mermaid": "^11.17.2",

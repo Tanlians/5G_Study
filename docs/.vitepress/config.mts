@@ -1,53 +1,56 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
-import content from './content.json'
+import { buildProtocolsSidebar, DOCS_DIR, PROTOCOLS_DIR } from './protocols.mjs'
 
-type ContentItem = {
-  slug: string
-  num: string
-  title: string
-  status: string
-  summary: string
-}
+const CONFIG_PATH = path.resolve(DOCS_DIR, '.vitepress', 'config.mts')
 
-type LessonPart = {
-  part: string
-  stage: string
-  items: ContentItem[]
-}
+const protocolsSidebar = buildProtocolsSidebar()
 
-const lessonParts = content.lessons as LessonPart[]
-const guideItems = content.guides as ContentItem[]
+/**
+ * 开发模式下监听 docs/protocols/ 的增删：
+ * 新增/删除 Markdown 或目录后自动重启 dev server，重新扫描并生成侧边栏。
+ */
+function protocolsWatchPlugin() {
+  let timer: ReturnType<typeof setTimeout> | undefined
 
-// 侧边栏由 content.json 自动生成：新增笔记后只需在清单中加一条记录
-const lessonSidebar = lessonParts.map((part) => ({
-  text: part.part,
-  collapsed: false,
-  items: part.items.map((item) => ({
-    text: `${item.num} · ${item.title}`,
-    link: `/lessons/${item.slug}`
-  }))
-}))
+  return {
+    name: 'protocols-auto-sidebar',
+    apply: 'serve' as const,
+    configureServer(server: any) {
+      const scheduleRestart = (file: string) => {
+        const resolved = path.resolve(file)
+        const inProtocols =
+          resolved === PROTOCOLS_DIR || resolved.startsWith(PROTOCOLS_DIR + path.sep)
+        if (!inProtocols) return
 
-const guideSidebar = [
-  {
-    text: '专题实战',
-    collapsed: false,
-    items: guideItems.map((item) => ({
-      text: `${item.num} · ${item.title}`,
-      link: `/guides/${item.slug}`
-    }))
+        if (timer) clearTimeout(timer)
+        timer = setTimeout(() => {
+          timer = undefined
+          // 更新配置文件 mtime，触发 VitePress 自己的配置重载与服务器重建，
+          // 这样 config 会重新执行 buildProtocolsSidebar() 扫描新目录。
+          const now = new Date()
+          try {
+            fs.utimesSync(CONFIG_PATH, now, now)
+          } catch {
+            server.restart?.()
+          }
+        }, 400)
+      }
+
+      server.watcher.on('add', scheduleRestart)
+      server.watcher.on('unlink', scheduleRestart)
+      server.watcher.on('unlinkDir', scheduleRestart)
+    }
   }
-]
-
-const firstLesson = lessonParts[0].items[0]
-const firstGuide = guideItems[0]
+}
 
 export default withMermaid(
   defineConfig({
     title: '5G Study',
     titleTemplate: ':title | 5G Study',
-    description: '面向 5G 核心网开发的系统学习笔记：网元架构、信令流程、接口协议与工程实战',
+    description: '5G 核心网基础协议学习笔记',
     lang: 'zh-CN',
     base: '/5G_Study/',
     srcExclude: ['_templates/**'],
@@ -57,12 +60,12 @@ export default withMermaid(
       ['link', { rel: 'icon', type: 'image/svg+xml', href: '/5G_Study/favicon.svg' }],
       ['meta', { name: 'theme-color', content: '#0891b2' }],
       ['meta', { property: 'og:type', content: 'website' }],
-      ['meta', { property: 'og:title', content: '5G Study · 5G 核心网开发笔记' }],
+      ['meta', { property: 'og:title', content: '5G Study · 5G 基础协议学习笔记' }],
       [
         'meta',
         {
           property: 'og:description',
-          content: '从 3GPP 架构、信令流程到网元工程实战，系统梳理 5G 核心网开发知识。'
+          content: '5G 核心网基础协议学习笔记：NGAP、HTTP/2、PFCP 等。'
         }
       ]
     ],
@@ -86,18 +89,20 @@ export default withMermaid(
       }
     },
 
+    vite: {
+      plugins: [protocolsWatchPlugin()]
+    },
+
     themeConfig: {
       logo: '/logo.svg',
       siteTitle: '5G Study',
 
       nav: [
         { text: '首页', link: '/' },
-        { text: '课程笔记', link: `/lessons/${firstLesson.slug}`, activeMatch: '^/lessons/' },
-        { text: '实战指南', link: `/guides/${firstGuide.slug}`, activeMatch: '^/guides/' },
+        { text: '5G 基础协议', link: '/protocols/', activeMatch: '^/protocols/' },
         {
           text: '参考资源',
           items: [
-            { text: '3GPP 规范阅读指南', link: '/guides/3gpp-spec-reading' },
             { text: '3GPP 官方网站', link: 'https://www.3gpp.org/' },
             { text: '3GPP 规范归档', link: 'https://www.3gpp.org/ftp/Specs/archive/' }
           ]
@@ -105,8 +110,7 @@ export default withMermaid(
       ],
 
       sidebar: {
-        '/lessons/': lessonSidebar,
-        '/guides/': guideSidebar
+        '/protocols/': protocolsSidebar
       },
 
       socialLinks: [{ icon: 'github', link: 'https://github.com/Tanlians/5G_Study' }],
@@ -158,7 +162,7 @@ export default withMermaid(
 
       notFound: {
         title: '页面不存在',
-        quote: '这个知识点还没整理好，先回到首页看看吧。',
+        quote: '这个文档还没整理好，先回到首页看看吧。',
         linkLabel: '返回首页',
         linkText: '返回首页'
       },
